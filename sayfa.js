@@ -308,7 +308,7 @@ let ok=2,okS=0;dongu($('oyunEkran'),900,()=>{if(ok===2&&++okS<3)return;okS=0;ok=
 // ───────── kapaklardaki parmaklar: ekrana gelince el sallar gibi oynar
 for(const c of document.querySelectorAll('canvas[data-b]')){
   const d=LISTE[+c.dataset.b].dalga,k=[];let z=0,i=0,istendi=false;c.style.top=d.ust/19.200+'%';
-  const ciz=()=>{const m=k[d.sira?d.sira[i%d.sira.length]:i%d.kare];if(m?.complete&&m.naturalWidth){if(c.width!==m.naturalWidth){c.width=m.naturalWidth;c.height=m.naturalHeight}c.getContext('2d').drawImage(m,0,0)}};
+  const ciz=()=>{const m=k[d.sira?d.sira[i%d.sira.length]:i%d.kare];if(m?.complete&&m.naturalWidth){if(c.width!==m.naturalWidth){c.width=m.naturalWidth;c.height=m.naturalHeight}const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(m,0,0)}};
   new IntersectionObserver(e=>{const g=e[0].isIntersecting;clearInterval(z);
     if(g&&!istendi){istendi=true;for(let n=0;n<d.kare;n++){const m=new Image();if(!n)m.onload=ciz;m.src=`${d.yol}${n*(d.adim||1)+1}.webp`;k.push(m);if(az.matches)break}}
     if(g&&!az.matches)z=setInterval(()=>{if(k.every(m=>m.complete)){i++;ciz()}},105)},{rootMargin:'120px'}).observe(c);

@@ -5,7 +5,8 @@
              ('sirada' için yalnız id, durum ve ad yeter; iki kelimelik ad iki satıra bölünür)
    İsteğe bağlı:
      dalga  : kapaktaki parmakları oynatan kareler (klasör ve kare sayısı). Yoksa kapak sabit durur. 'sira' verilirse kareler o sırayla oynar.
-     etek   : bölümün üst kenarı. Hazır olanlar: 'kot', 'kurdele', 'puantiye', 'yukata', 'ekose'. Yoksa düz renkli kenar çıkar.
+              Kareler saydam zeminli olabilir, o zaman yalnız oynayan yer saklanır.
+     etek   : bölümün üst kenarı. Hazır olanlar: 'kot', 'kurdele', 'puantiye', 'yukata', 'ekose', 'canga'. Yoksa düz renkli kenar çıkar.
      renk.yazi: açık zeminde düz yazı, ezgi, nota ve odak çerçevesinin rengi
      ojeBas : yalnız başparmak için ayrı oje. Yoksa bütün parmaklar oje alanını kullanır.
      terlik : çizgi parmakların önündeki sandalet bandı {renk, dikis, biye}. Yoksa yalın ayak.
@@ -111,6 +112,26 @@ window.TOEKART={
       dalga:{yol:'ayak/uk/',kare:14,ust:1152},
       ada:'resim/uk-island.webp',
       youtube:'https://youtube.com/shorts/7sK3h8zSyXI'
+    },
+    {
+      id:'brazil',durum:'yayinda',
+      ad:{en:'BRAZIL',tr:'BREZİLYA'},
+      yer:{en:'Natal to Serra do Rio do Rastro, 3,800 km',tr:"Natal'dan Serra do Rio do Rastro'ya, 3.800 km"},
+      nida:'GOOOOL!!',
+      espri:{en:"Driving in loose flip-flops can get you a fine here, so you kick them off. A capybara wears them on its head for 3,800 km. One snack, two names: biscoito or bolacha? The capybara's only comment: ok.",
+             tr:'Burada ayağa tam oturmayan terlikle araba sürmenin cezası var, sen de fırlatıyorsun. Bir kapibara ikisini de kafasında 3.800 km taşıyor. Tek atıştırmalık, iki ad: biscoito mu, bolacha mı? Kapibaranın tek yorumu: ok.'},
+      ayaklar:{en:'Ten nails, ten slices of watermelon. A thin woven ribbon on one ankle and a beach wrap with big leaves.',
+               tr:'On tırnak, on dilim karpuz. Ayak bileğinde ince örgü kurdele, üstte iri yapraklı plaj örtüsü.'},
+      ezgi:{en:'Ó Abre Alas, 1899',tr:'Ó Abre Alas, 1899'},
+      sur:{en:'Drive Brazil',tr:"Brezilya'yı sür"},
+      renk:{zemin:'#ff8f78',koyu:'#0a5560',vurgu:'#ffc531',yazi:'#121826'},
+      dugme:'krem',
+      oje:"url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23fff9e9%22 d=%22M0 0H100V49Q50 13 0 49Z%22/%3E%3Cpath fill=%22%2321ad59%22 d=%22M0 0H100V37Q50 1 0 37Z%22/%3E%3Cpath fill=%22%23140d16%22 d=%22M37 43C33 48 18 57 24 66S48 72 37 43ZM64 52C61 66 57 81 70 79S76 60 64 52Z%22/%3E%3C/svg%3E') center/100% 100% no-repeat,linear-gradient(145deg,#ff7461,#ff3135 54%,#de1026)",
+      ojeBas:"url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23fff9e9%22 d=%22M0 0H100V49Q50 13 0 49Z%22/%3E%3Cpath fill=%22%2321ad59%22 d=%22M0 0H100V37Q50 1 0 37Z%22/%3E%3Cpath fill=%22%23140d16%22 d=%22M50 38C44 46 39 58 50 58S56 46 50 38ZM32 56C25 62 16 74 25 78S35 68 32 56ZM68 56C65 68 66 82 75 78S75 62 68 56Z%22/%3E%3C/svg%3E') center/100% 100% no-repeat,linear-gradient(145deg,#ff7461,#ff3135 54%,#de1026)",
+      etek:'canga',
+      kapak:'resim/brazil-cover.webp',
+      dalga:{yol:'ayak/brazil/',kare:14,ust:1100},
+      youtube:'https://youtube.com/shorts/l8CGciX3u70'
     }
   ]
 };
