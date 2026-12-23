@@ -131,6 +131,17 @@ function seritCiz(t){
   if(soz){const q=(t-soz.t)/620;if(q>=1)soz=null;else{sg.globalAlpha=q>.75?(1-q)*4:1;const b=q<.14?1.5-q/.14*.5:1;harf(soz.s,G*.5,CH-G*.33-q*G*.02,G*.105*b,{c:soz.c,k:.24,en:G*.9,it:'italic'});sg.globalAlpha=1}}
 }
 
+// ───────── sayaç: kodu yalnız yayındaki siteye yayinla.sh ekler. Burada yoksa hiçbir şey gönderilmez.
+const sirada=[],sayildi=new Set();
+const gonder=()=>{const g=window.goatcounter;if(g&&g.count)while(sirada.length)try{g.count(sirada.shift())}catch{}};
+const say=(ad,baslik)=>{if(sayildi.has(ad))return;sayildi.add(ad);sirada.push({path:ad,title:baslik,event:true});gonder()};
+document.querySelector('script[data-goatcounter]')?.addEventListener('load',gonder);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="https:"]');if(!a)return;
+  const b=YAYIN.find(b=>b.youtube===a.getAttribute('href')),y={'www.instagram.com':'Instagram','www.youtube.com':'YouTube','x.com':'X'}[a.hostname];
+  if(b)say('video-'+b.id,'Video: '+b.ad.tr);else if(y)say('hesap-'+y.toLowerCase(),'Hesap: '+y);
+});
+
 // parmağın değdiği an: sayfa meşgulken geç işlenen dokunuş puan kaybettirmesin
 const an=e=>{const t=simdi(),v=e.timeStamp;return v>0&&v<=t&&t-v<2000?v:t};
 function bas(p,v=simdi()){
@@ -143,6 +154,7 @@ function bas(p,v=simdi()){
   const fark=k?Math.abs(v-kBas-VURUS):0,tam=k>0&&fark<115;if(tam||!k)tamSay++;
   soz={s:yaz(tam||!k?'tam':'iyi'),c:tam||!k?'#ffc531':'#fff6e0',t};isik.push({p,t,tam});
   boya(p,SIRA.slice(0,k+1).filter(x=>x===p).length);ses.vurus(p,k);
+  if(!k)say('surus-basladi','Deneme sürüşü başladı');
   k++;kBas=v;hal='sur';ilk.classList.add('oynadi');hedef=k<SIRA.length?k*ADIM:SON;
   if(k===SIRA.length){hal='son';if(!az.matches){panikBit=t+1450;ilk.classList.add('panik')}setTimeout(bitir,az.matches?60:1500)}
 }
@@ -151,7 +163,7 @@ function tikla(p){for(const b of document.querySelectorAll('.pedal'+p))b.classLi
 function bitir(){
   // Yavaş cihazlarda atlanan kareler yüzünden boğa uzakta kalmasın.
   yol.pause();yol.currentTime=SON;
-  hal='bitti';bittiT=simdi();isik=[];soz=null;
+  hal='bitti';bittiT=simdi();isik=[];soz=null;say('surus-bitti','Deneme sürüşü bitti');
   ilk.classList.remove('panik');ilk.classList.add('bitti');$('bitis').hidden=false;
   $('sonuc').textContent=yaz('sonuc')(tamSay);boz=true;uyan();
 }
