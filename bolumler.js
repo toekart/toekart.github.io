@@ -131,6 +131,7 @@ window.TOEKART={
       etek:'canga',
       kapak:'resim/brazil-cover.webp',
       dalga:{yol:'ayak/brazil/',kare:14,ust:1100},
+      ada:'resim/brazil-island.webp',
       youtube:'https://youtube.com/shorts/l8CGciX3u70'
     }
   ]
