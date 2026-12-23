@@ -2,10 +2,10 @@
    Yeni ülke eklemek = bu listeye bir kayıt eklemek. Sayfanın geri kalanı (sayılar, duraklar, en yeni video bağlantısı) buradan kendisi kurulur.
 
    Zorunlu:  id, durum ('yayinda' ya da 'sirada'), ad, yer, espri, ayaklar, sur, renk, kapak, youtube
-             ('sirada' için yalnız id, durum ve ad yeter)
+             ('sirada' için yalnız id, durum ve ad yeter; iki kelimelik ad iki satıra bölünür)
    İsteğe bağlı:
-     dalga  : kapaktaki parmakları oynatan kareler (klasör ve kare sayısı). Yoksa kapak sabit durur.
-     etek   : bölümün üst kenarı. Hazır olanlar: 'kot', 'kurdele', 'puantiye'. Yoksa düz renkli kenar çıkar.
+     dalga  : kapaktaki parmakları oynatan kareler (klasör ve kare sayısı). Yoksa kapak sabit durur. 'sira' verilirse kareler o sırayla oynar.
+     etek   : bölümün üst kenarı. Hazır olanlar: 'kot', 'kurdele', 'puantiye', 'yukata'. Yoksa düz renkli kenar çıkar.
      terlik : çizgi parmakların önündeki sandalet bandı {renk, dikis, biye}. Yoksa yalın ayak.
      ada    : son bölümde bulutların arasında duran ada resmi
      dugme  : 'krem' yazılırsa düğme krem olur (kırmızı zeminde kırmızı düğme kaybolmasın diye)
@@ -72,8 +72,26 @@ window.TOEKART={
       youtube:'https://youtube.com/shorts/fxc5GoJx9-g'
     },
     {
-      id:'japan',durum:'sirada',
-      ad:{en:'JAPAN',tr:'JAPONYA'}
+      id:'japan',durum:'yayinda',
+      ad:{en:'JAPAN',tr:'JAPONYA'},
+      yer:{en:'Kawazu Loop Bridge, 720°',tr:'Kawazu Döngü Köprüsü, 720°'},
+      nida:'STOMP!!',
+      espri:{en:'Today\'s car is a hot tub. A giant sumo frog stomps, you stomp back, and the season changes. In the end he jumps into the tub. He didn\'t even wash first.',
+             tr:'Bugünkü araban sıcak su dolu bir tekne. Dev bir sumocu kurbağa ayağını yere vuruyor, sen de vuruyorsun, mevsim değişiyor. Sonunda tekneye atlıyor, üstelik yıkanmadan.'},
+      ayaklar:{en:'Red polish with little white waves, wooden geta and a yukata with big waves.',tr:'Kırmızı üstüne küçük beyaz dalgalı oje, takunya (geta) ve büyük dalgalı yukata.'},
+      ezgi:{en:'Sakura Sakura, traditional',tr:'Sakura Sakura, geleneksel'},
+      sur:{en:'Drive Japan',tr:"Japonya'yı sür"},
+      renk:{zemin:'#20428f',koyu:'#142c66',vurgu:'#ffc531'},
+      oje:'radial-gradient(circle at 50% 112%,#d3141d 0 20%,#fff 22% 33%,#d3141d 35% 43%,#fff 45% 56%,#f2b632 58% 65%,transparent 67%),linear-gradient(150deg,#ff5a4a,#d3141d 60%,#b30d16)',
+      terlik:{renk:'radial-gradient(circle,#fff 0 24%,transparent 29%) 0 0/calc(var(--u)*.3) calc(var(--u)*.3),radial-gradient(circle,#fff 0 24%,transparent 29%) calc(var(--u)*.15) calc(var(--u)*.15)/calc(var(--u)*.3) calc(var(--u)*.3),#d0222c'},
+      etek:'yukata',
+      kapak:'resim/japan-cover.webp',
+      dalga:{yol:'ayak/japan/',kare:4,ust:1085,sira:[0,0,0,0,1,2,3,0,1,2,3,0]},
+      youtube:'https://youtube.com/shorts/IzV_SsPgel0'
+    },
+    {
+      id:'uk',durum:'sirada',
+      ad:{en:'UNITED KINGDOM',tr:'BİRLEŞİK KRALLIK'}
     }
   ]
 };

@@ -20,7 +20,7 @@ const TR={
  n_2:'<b class="kutu kf" lang="en">BRAKE</b> fren, sol ayağın işi. <b class="kutu kg" lang="en">GAS</b> gaz, sağ ayağın işi. Kutu yere inince sen de yere bas.',
  n_3:'Kaçırdıklarını say. Dürüst ol, ayakların biliyor.',n_0:'EFSANE',n_13:'ÇAYLAK',n_4:'OTOBÜSE BİN',n_not:'Her video yaklaşık 40 saniye. Kumanda yok, indirme yok.',
  y_baslik:n=>`${n} ÜLKE, <br>SIFIR EL`,y_alt:'Her ülkenin kendi yolu, kendi baş belası ve kendi ojesi var.',
- izle:ad=>`${ad} videosunu YouTube'da izle`,boya:ad=>`<span class="boyali">${ad[0]}</span>${ad.slice(1)}`,ezgi_ad:'Ezgi:',
+ izle:ad=>`${ad} videosunu YouTube'da izle`,boya:ad=>`<span class="boyali">${ad[0]}</span>${ad.slice(1).replace(' ','<br>')}`,ezgi_ad:'Ezgi:',
  j_tabela:'SIRADAKİ<br>DURAK',
  o_baslik:'OYUNU DA <br>YAPIYORUZ',o_1:'Yollar aynı, parmaklar aynı ama bu kez gerçekten sen sürüyorsun. Telefonda iki başparmak, bilgisayarda iki ok tuşu.',
  o_2:"Henüz tarih yok. Hazır olunca Instagram ve YouTube'da söyleriz.",o_ekran:'Oyun ekranı: dost canlısı bir boğa arabayı durdurup aynı ojeden istiyor',o_serit:'YAPIM AŞAMASINDA&ensp;YAPIM AŞAMASINDA&ensp;YAPIM AŞAMASINDA',o_alt:'Henüz bitmemiş oyundan gerçek bir ekran.',
@@ -28,7 +28,7 @@ const TR={
  a_takip:'Ayakları takip et:',a_oyun:'Bu yalnız bir oyun. Araba kullanırken asla oynama.',a_kucuk:'Animasyonlar yapay zekâ yardımıyla yapılıyor. Yollar, hayvanlar ve yanardağlar gerçeklerinin çizgi film hâli. Müzikler eski ezgilerin kendi düzenlememiz.',
  d_ilk:'BAŞLANGIÇ',d_nasil:'NASIL OYNANIR',d_yol:'ÜLKELER',d_oyun:'OYUN',d_sira:'SIRA SENDE',ileri:ad=>`Gaz: ileri, ${ad}`,geri:ad=>`Fren: geri, ${ad}`,surucu:'Sayfayı sür',sayfa:'Toe Kart: ayaklarınla sür'
 };
-const EN={y_baslik:n=>`${n} COUNTRIES, <br>ZERO HANDS`,izle:ad=>`Watch ${ad} on YouTube`,boya:ad=>`<span class="boyali">${ad[0]}</span>${ad.slice(1)}`,ezgi_ad:'Tune:',
+const EN={y_baslik:n=>`${n} COUNTRIES, <br>ZERO HANDS`,izle:ad=>`Watch ${ad} on YouTube`,boya:ad=>`<span class="boyali">${ad[0]}</span>${ad.slice(1).replace(' ','<br>')}`,ezgi_ad:'Tune:',
  j_tabela:'COMING<br>NEXT',s_bos:'YOURS?',
  d_ilk:'START',d_nasil:'HOW TO PLAY',d_yol:'COUNTRIES',d_oyun:'THE GAME',d_sira:'YOUR TURN',ileri:ad=>`Gas: next, ${ad}`,geri:ad=>`Brake: back, ${ad}`,surucu:'Drive the page',sayfa:document.title,
  ses_kapa:'Sound is on',tam:'PERFECT!',iyi:'NICE!',yanlis:'OTHER FOOT!',sonuc:n=>`${n} OF 10 TOES ON THE BEAT`};
@@ -51,7 +51,7 @@ function parmak(tur,agiz,oje,{o=1,n=0,bak=5}={}){
 const besli=(oje,s={})=>[['k','o',.98],['k','g',1.060],['k','h',1.140],['k','g',1.300],['b','',2.150]].map(([t,a,o],n)=>parmak(t,a,oje,{o,n,...s})).join('');
 const OYNAT='<svg viewBox="0 0 24 24"><path d="M5 2.500v19L22 12z"/></svg>',NOTA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500 21 1v14.500a3.800 3.300 0 1 1-2.500-3.100V6.200l-7 1.500v10.800A3.800 3.300 0 1 1 9 15.400z"/></svg>';
 $('bolumler').outerHTML=LISTE.map((b,i)=>{
-  if(b.durum!=='yayinda')return`<section class="ulke sirada" id="${b.id}" data-durak="${b.id}.ad"><div class="ham"><div class="parmaklar" aria-hidden="true">${besli('#f4ddcb',{bak:-3})}</div><h3 data-i="boya:${b.id}.ad">${b.ad.en}</h3><p class="tabela2" data-i="j_tabela"></p></div></section>`;
+  if(b.durum!=='yayinda')return`<section class="ulke sirada${b.ad.en.includes(' ')?' iki':''}" id="${b.id}" data-durak="${b.id}.ad"><div class="ham"><div class="parmaklar" aria-hidden="true">${besli('#f4ddcb',{bak:-3})}</div><h3 data-i="boya:${b.id}.ad">${b.ad.en}</h3><p class="tabela2" data-i="j_tabela"></p></div></section>`;
   const t=b.terlik,r=b.renk||{zemin:'#2f74b8',koyu:'#1b5a9f',vurgu:'#ffc531'};
   return`<section class="ulke${i%2?' ters':''}" id="${b.id}" data-durak="${b.id}.ad" style="--z:${r.zemin};--k:${r.koyu};--v:${r.vurgu}${r.desen?';--desen:'+r.desen:''}">
  <div class="etek ${b.etek||'duz'}" aria-hidden="true"><i></i></div>
@@ -236,6 +236,7 @@ function konumla(){
 }
 function etiket(){
   const ad=i=>cevir(duraklar[kis(i,0,duraklar.length-1)].dataset.durak).replace(/<[^>]+>/g,'');tabAd.textContent=ad(simdiki);
+  tabAd.style.fontSize='';const w=tabAd.clientWidth,i=tabAd.scrollWidth;if(i>w)tabAd.style.fontSize=parseFloat(getComputedStyle(tabAd).fontSize)*(w-18)/(i-16)+'px';
   for(const[p,k,d]of[['B','geri',-1],['G','ileri',1]])pedal[p].setAttribute('aria-label',gezi?yaz(k)(ad(simdiki+d)):yaz(p==='B'?'fren':'gaz'));
 }
 function durakGit(d,p){
@@ -277,7 +278,7 @@ let ok=2,okS=0;dongu($('oyunEkran'),900,()=>{if(ok===2&&++okS<3)return;okS=0;ok=
 // ───────── kapaklardaki parmaklar: ekrana gelince el sallar gibi oynar
 for(const c of document.querySelectorAll('canvas[data-b]')){
   const d=LISTE[+c.dataset.b].dalga,k=[];let z=0,i=0,istendi=false;c.style.top=d.ust/19.200+'%';
-  const ciz=()=>{const m=k[i%d.kare];if(m?.complete&&m.naturalWidth){if(c.width!==m.naturalWidth){c.width=m.naturalWidth;c.height=m.naturalHeight}c.getContext('2d').drawImage(m,0,0)}};
+  const ciz=()=>{const m=k[d.sira?d.sira[i%d.sira.length]:i%d.kare];if(m?.complete&&m.naturalWidth){if(c.width!==m.naturalWidth){c.width=m.naturalWidth;c.height=m.naturalHeight}c.getContext('2d').drawImage(m,0,0)}};
   new IntersectionObserver(e=>{const g=e[0].isIntersecting;clearInterval(z);
     if(g&&!istendi){istendi=true;for(let n=0;n<d.kare;n++){const m=new Image();if(!n)m.onload=ciz;m.src=`${d.yol}${n*(d.adim||1)+1}.webp`;k.push(m);if(az.matches)break}}
     if(g&&!az.matches)z=setInterval(()=>{if(k.every(m=>m.complete)){i++;ciz()}},105)},{rootMargin:'120px'}).observe(c);
@@ -312,7 +313,7 @@ let bekleyen=false;const kaydi=()=>{if(!bekleyen){bekleyen=true;requestAnimation
 new IntersectionObserver(e=>{gorunur=e[0].isIntersecting;if(gorunur)uyan();else yol.pause()}).observe(ilk);
 new ResizeObserver(()=>{olcu();kaydi();uyan()}).observe(kokpit);
 new ResizeObserver(kaydi).observe(document.body);
-addEventListener('scroll',kaydi,{passive:true});addEventListener('resize',()=>{sigdir();kaydi()});
+addEventListener('scroll',kaydi,{passive:true});addEventListener('resize',()=>{sigdir();etiket();kaydi()});
 let ilkDil='en';try{ilkDil=localStorage.getItem('toekart-dil')||'en'}catch{}
 const adres=new URLSearchParams(location.search).get('lang');dilKur((adres||ilkDil)==='tr'?'tr':'en');
 olcu();uyan();
