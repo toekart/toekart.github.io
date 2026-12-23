@@ -48,17 +48,17 @@ function parmak(tur,agiz,oje,{o=1,n=0,bak=5}={}){
   const y=tur==='k'?`<g class="goz">${gozK(541,458,17,bak)}${gozK(581,458,17,bak)}</g>`+AGIZ[agiz]:`<g class="goz">${gozK(686,402,32,bak*2.200)}${gozK(764,402,32,bak*2.200)}</g>`+cizgi('M686 462q40 42 80 0',15);
   return`<span class="parmak ${tur}" style="--o:${o};--n:${n}">${PARMAK[tur]}${y}</svg><i class="tir" style="background:${oje}"></i></span>`;
 }
-const besli=(oje,s={})=>[['k','o',.98],['k','g',1.060],['k','h',1.140],['k','g',1.300],['b','',2.150]].map(([t,a,o],n)=>parmak(t,a,oje,{o,n,...s})).join('');
+const besli=(oje,s={})=>[['k','o',.98],['k','g',1.060],['k','h',1.140],['k','g',1.300],['b','',2.150]].map(([t,a,o],n)=>parmak(t,a,t==='b'&&s.ojeBas||oje,{o,n,...s})).join('');
 const OYNAT='<svg viewBox="0 0 24 24"><path d="M5 2.500v19L22 12z"/></svg>',NOTA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.500 21 1v14.500a3.800 3.300 0 1 1-2.500-3.100V6.200l-7 1.500v10.800A3.800 3.300 0 1 1 9 15.400z"/></svg>';
 $('bolumler').outerHTML=LISTE.map((b,i)=>{
   if(b.durum!=='yayinda')return`<section class="ulke sirada${b.ad.en.includes(' ')?' iki':''}" id="${b.id}" data-durak="${b.id}.ad"><div class="ham"><div class="parmaklar" aria-hidden="true">${besli('#f4ddcb',{bak:-3})}</div><h3 data-i="boya:${b.id}.ad">${b.ad.en}</h3><p class="tabela2" data-i="j_tabela"></p></div></section>`;
   const t=b.terlik,r=b.renk||{zemin:'#2f74b8',koyu:'#1b5a9f',vurgu:'#ffc531'};
-  return`<section class="ulke${i%2?' ters':''}" id="${b.id}" data-durak="${b.id}.ad" style="--z:${r.zemin};--k:${r.koyu};--v:${r.vurgu}${r.desen?';--desen:'+r.desen:''}">
+  return`<section class="ulke${i%2?' ters':''}" id="${b.id}" data-durak="${b.id}.ad" style="--z:${r.zemin};--k:${r.koyu};--v:${r.vurgu}${r.yazi?';--yazi:'+r.yazi:''}${r.desen?';--desen:'+r.desen:''}">
  <div class="etek ${b.etek||'duz'}" aria-hidden="true"><i></i></div>
  <div class="ic"><div class="ust1"><h3 data-i="${b.id}.ad">${b.ad.en}</h3></div>
  <a class="afis" href="${b.youtube}" target="_blank" rel="noopener" data-i-aria="izle:${b.id}.ad" aria-label=""><span class="kapak"><img src="${b.kapak}" width="1080" height="1920" alt="" data-i-alt="${b.id}.yer" loading="lazy" decoding="async">${b.dalga?`<canvas data-b="${i}"></canvas>`:''}</span>${b.nida?`<span class="nida" lang="en" aria-hidden="true">${b.nida}</span>`:''}<span class="izle" aria-hidden="true">${OYNAT}</span></a>
  <p class="espri" data-i="${b.id}.espri"></p>
- <div class="ojekart"><div class="parmaklar" aria-hidden="true">${besli(b.oje||'#d3141d')}${t?`<span class="bant${t.biye?' biye':''}" style="--b:${t.renk};--d:${t.dikis||'transparent'};--e:${t.biye||'transparent'}"></span>`:''}</div><p data-i="${b.id}.ayaklar"></p></div>
+ <div class="ojekart"><div class="parmaklar" aria-hidden="true">${besli(b.oje||'#d3141d',{ojeBas:b.ojeBas})}${t?`<span class="bant${t.biye?' biye':''}" style="--b:${t.renk};--d:${t.dikis||'transparent'};--e:${t.biye||'transparent'}"></span>`:''}</div><p data-i="${b.id}.ayaklar"></p></div>
  <div class="git"><a class="dugme${b.dugme==='krem'?' ikinci':''}" href="${b.youtube}" target="_blank" rel="noopener" data-i="${b.id}.sur"></a>${b.ezgi?`<p class="ezgi">${NOTA}<span><span data-i="ezgi_ad"></span> <span data-i="${b.id}.ezgi"></span></span></p>`:''}</div></div></section>`;
 }).join('\n');
 for(const e of document.querySelectorAll('[data-i]'))EN[e.dataset.i]??=e.innerHTML;
@@ -100,10 +100,33 @@ function ayakCiz(t){
 
 // şeritler ve kutular: basit perspektif, z=0 ayakların önü, z büyüdükçe ufuk
 let G=0,HK=0,CH=0,yU=0,yB=0;
+const patla=$('patla'),logo=window.TOEKART_LOGO,tuval=patla.querySelector('canvas'),LOGO_MS=1900;
+let logoPoz=null,logoBas=0,logoDurdu=false;
+function logoOlcu(){
+  if(!logo?.ciz||!ilk.classList.contains('panik'))return;
+  const camR=cam.getBoundingClientRect(),baslik=ilk.querySelector('.baslik').getBoundingClientRect();
+  const ust=baslik.right>camR.left?Math.max(0,baslik.bottom-camR.top+12):0;
+  const alt=G*.045,en=Math.min(.8*G,Math.max(1,CH-ust-alt)/.62),w=en*1.25,h=en*.62;
+  const o=Math.min(devicePixelRatio||1,2);
+  tuval.width=Math.ceil(w*o);tuval.height=Math.ceil(h*o);
+  tuval.style.width=w+'px';tuval.style.height=h+'px';
+  tuval.getContext('2d').setTransform(o,0,0,o,0,0);
+  patla.style.bottom=alt+'px';
+  logoPoz={x:w/2,y:en*.35,en,zip:kis(en/(G*.8),.6,1)};
+  logoDurdu=false;
+}
+function logoCiz(t){
+  if(!logoPoz||logoDurdu)return;
+  const g=tuval.getContext('2d'),sn=Math.max(0,t-logoBas)/1000;
+  g.clearRect(0,0,tuval.width,tuval.height);
+  logo.ciz(g,sn,logoPoz);
+  logoDurdu=sn>=logo.DURMA;
+}
 function olcu(){
   G=kokpit.clientWidth;HK=kokpit.clientHeight;CH=cam.clientHeight;
   const o=Math.min(devicePixelRatio||1,2);serit.width=G*o;serit.height=HK*o;serit.style.height=HK+'px';sg.setTransform(o,0,0,o,0,0);
   const vh=G*888/960;yU=CH-vh*.545;yB=CH+G*.165;boz=true;
+  logoOlcu();
 }
 const N=(x,z)=>{const f=1/(1+z);return[G*.515+(x-.515)*G*f,yU+(yB-yU)*f]};
 const KUTU={B:[.165,.435],G:[.592,.802]};
@@ -156,7 +179,14 @@ function bas(p,v=simdi()){
   boya(p,SIRA.slice(0,k+1).filter(x=>x===p).length);ses.vurus(p,k);
   if(!k)say('surus-basladi','Deneme sürüşü başladı');
   k++;kBas=v;hal='sur';ilk.classList.add('oynadi');hedef=k<SIRA.length?k*ADIM:SON;
-  if(k===SIRA.length){hal='son';if(!az.matches){panikBit=t+1450;ilk.classList.add('panik')}setTimeout(bitir,az.matches?60:1500)}
+  if(k===SIRA.length){
+    hal='son';
+    if(!az.matches){
+      panikBit=t+LOGO_MS;logoBas=t;ilk.classList.add('panik');
+      if(logo?.ciz){patla.querySelector('span').hidden=true;tuval.hidden=false;logoOlcu();logoCiz(t)}
+    }
+    setTimeout(bitir,az.matches?60:LOGO_MS);
+  }
 }
 function birak(p){AYAK[p].bas=false;for(const b of document.querySelectorAll('.pedal'+p))b.classList.remove('basili')}
 function tikla(p){for(const b of document.querySelectorAll('.pedal'+p))b.classList.add('basili')}
@@ -190,7 +220,7 @@ function kare(t){
   if($('hiz').textContent!==String(v))$('hiz').textContent=v;
   if($('isi').textContent!==isi)$('isi').textContent=isi;
   const vt=hal==='bekle'||hal==='bitti'?0:3;if(+$('vites').dataset.v!==vt){$('vites').dataset.v=vt;[...$('vites').children].forEach((e,i)=>e.classList.toggle('on',i===vt))}
-  ayakCiz(t);seritCiz(t);boz=false;requestAnimationFrame(kare);
+  ayakCiz(t);seritCiz(t);if(hal==='son')logoCiz(t);boz=false;requestAnimationFrame(kare);
 }
 function uyan(){if(!donuyor&&gorunur){donuyor=true;onceki=simdi();requestAnimationFrame(kare)}}
 
@@ -302,9 +332,14 @@ function dilKur(d,sakla){
   for(const e of document.querySelectorAll('[data-i]'))e.innerHTML=cevir(e.dataset.i);
   for(const e of document.querySelectorAll('[data-i-aria]'))e.setAttribute('aria-label',cevir(e.dataset.iAria));
   for(const e of document.querySelectorAll('[data-i-alt]'))e.alt=cevir(e.dataset.iAlt);
+  for(const h of document.querySelectorAll('.ust1 h3')){
+    const ad=yaz(h.dataset.i).split(' '),iki=ad.length===2;
+    h.classList.toggle('cift',iki);
+    if(iki)h.replaceChildren(ad[0],document.createElement('br'),ad[1]);
+  }
   const b=$('dil');b.textContent=d==='tr'?'EN':'TR';b.lang=d==='tr'?'en':'tr';b.setAttribute('aria-label',d==='tr'?'English':'Türkçe');
   if(hal==='bitti')$('sonuc').textContent=yaz('sonuc')(tamSay);
-  sigdir();etiket();konumla();boz=true;
+  sigdir();etiket();konumla();logoOlcu();boz=true;
   if(sakla)try{localStorage.setItem('toekart-dil',d)}catch{}
 }
 $('dil').onclick=()=>dilKur(dil==='tr'?'en':'tr',true);

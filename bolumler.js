@@ -5,7 +5,9 @@
              ('sirada' için yalnız id, durum ve ad yeter; iki kelimelik ad iki satıra bölünür)
    İsteğe bağlı:
      dalga  : kapaktaki parmakları oynatan kareler (klasör ve kare sayısı). Yoksa kapak sabit durur. 'sira' verilirse kareler o sırayla oynar.
-     etek   : bölümün üst kenarı. Hazır olanlar: 'kot', 'kurdele', 'puantiye', 'yukata'. Yoksa düz renkli kenar çıkar.
+     etek   : bölümün üst kenarı. Hazır olanlar: 'kot', 'kurdele', 'puantiye', 'yukata', 'ekose'. Yoksa düz renkli kenar çıkar.
+     renk.yazi: açık zeminde düz yazı, ezgi, nota ve odak çerçevesinin rengi
+     ojeBas : yalnız başparmak için ayrı oje. Yoksa bütün parmaklar oje alanını kullanır.
      terlik : çizgi parmakların önündeki sandalet bandı {renk, dikis, biye}. Yoksa yalın ayak.
      ada    : son bölümde bulutların arasında duran ada resmi
      dugme  : 'krem' yazılırsa düğme krem olur (kırmızı zeminde kırmızı düğme kaybolmasın diye)
@@ -87,11 +89,28 @@ window.TOEKART={
       etek:'yukata',
       kapak:'resim/japan-cover.webp',
       dalga:{yol:'ayak/japan/',kare:4,ust:1085,sira:[0,0,0,0,1,2,3,0,1,2,3,0]},
+      ada:'resim/japan-island.webp',
       youtube:'https://youtube.com/shorts/IzV_SsPgel0'
     },
     {
-      id:'uk',durum:'sirada',
-      ad:{en:'UNITED KINGDOM',tr:'BİRLEŞİK KRALLIK'}
+      id:'uk',durum:'yayinda',
+      ad:{en:'UNITED KINGDOM',tr:'BİRLEŞİK KRALLIK'},
+      yer:{en:"Tower Bridge to Giant's Causeway",tr:"Tower Bridge'den Devler Kaldırımı'na"},
+      nida:'CHIPS!!!',
+      espri:{en:"Granny's tea is at 4 and today's car is a bus. You jump the gap on Tower Bridge and say sorry to a Highland cow. Then the scones: jam first or cream first? Seagull first.",
+             tr:"Büyükannenin çayı saat 4'te, bugünkü araban da bir otobüs. Tower Bridge'de açılan boşluğun üstünden atlıyor, bir İskoç ineğinden özür diliyorsun. Sonra çörekler: önce reçel mi, önce kaymak mı? Önce martı."},
+      ayaklar:{en:'Red polish with a tiny telephone box on each big toe, a checked wool skirt, and two wellies to catch the chips and the tea bags.',
+               tr:'Kırmızı oje, başparmaklarda minik birer telefon kulübesi, ekose yün etek. Kızartmalarla poşet çaylar iki lastik çizmeye düşüyor.'},
+      ezgi:{en:'Westminster chimes, 1793',tr:'Westminster çanları, 1793'},
+      sur:{en:'Drive the UK',tr:"Birleşik Krallık'ı sür"},
+      renk:{zemin:'#a9cbb8',koyu:'#1f4a35',vurgu:'#ffc531',yazi:'#121826'},
+      oje:'linear-gradient(150deg,#ff5a4a,#d3141d 60%,#b30d16)',
+      ojeBas:"url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 12 16%22 preserveAspectRatio=%22none%22%3E%3Cpath stroke=%22%23fff6e0%22 stroke-width=%223.4%22 stroke-dasharray=%223.4 .6%22 d=%22M.3 2h12M.3 6h12M.3 10h12M.3 14h12%22/%3E%3C/svg%3E') center/74% 80% no-repeat,linear-gradient(150deg,#ff5a4a,#d3141d 60%,#b30d16)",
+      etek:'ekose',
+      kapak:'resim/uk-cover.webp',
+      dalga:{yol:'ayak/uk/',kare:14,ust:1152},
+      ada:'resim/uk-island.webp',
+      youtube:'https://youtube.com/shorts/7sK3h8zSyXI'
     }
   ]
 };
